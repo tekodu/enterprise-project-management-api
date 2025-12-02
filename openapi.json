@@ -1,0 +1,72 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Enterprise Project Management Platform Api",
+    "version": "1.0.0",
+    "description": "Enterprise Project Management Platform API\n\nBuild a comprehensive REST API for enterprise project management with the following requirements:\n\n## Authentication & Authorization\n- JWT-based authentication with access and refresh tokens\n- Role-based access control (Admin, Manager, Member, Viewer)\n- API key authentication for service-to-service calls\n- Password reset flow with email verification\n- Session management with token blacklisting\n\n## User Management (8 endpoints)\n- POST /auth/register - User registration with email verification\n- POST /auth/login - Login with JWT token generation\n- POST /auth/refresh - Refresh access token\n- POST /auth/logout - Logout with token blacklisting\n- GET /users - List users with pagination and filtering\n- GET /users/{id} - Get user details\n- PUT /users/{id} - Update user profile\n- DELETE /users/{id} - Soft delete user (admin only)\n\n## Project Management (10 endpoints)\n- POST /projects - Create new project\n- GET /projects - List projects with filtering by status, date range\n- GET /projects/{id} - Get project details with team members\n- PUT /projects/{id} - Update project\n- DELETE /projects/{id} - Archive project\n- POST /projects/{id}/members - Add team member\n- DELETE /projects/{id}/members/{user_id} - Remove team member\n- GET /projects/{id}/stats - Get project statistics\n- PUT /projects/{id}/status - Update project status\n- GET /projects/{id}/timeline - Get project timeline/milestones\n\n## Task Management (12 endpoints)\n- POST /projects/{id}/tasks - Create task\n- GET /projects/{id}/tasks - List tasks with filtering\n- GET /tasks/{id} - Get task details\n- PUT /tasks/{id} - Update task\n- DELETE /tasks/{id} - Delete task\n- PUT /tasks/{id}/assign - Assign task to user\n- PUT /tasks/{id}/status - Update task status\n- POST /tasks/{id}/comments - Add comment\n- GET /tasks/{id}/comments - List comments\n- POST /tasks/{id}/attachments - Upload attachment\n- GET /tasks/{id}/attachments - List attachments\n- GET /tasks/{id}/history - Get task change history\n\n## Time Tracking (6 endpoints)\n- POST /time-entries - Log time entry\n- GET /time-entries - List time entries with filtering\n- PUT /time-entries/{id} - Update time entry\n- DELETE /time-entries/{id} - Delete time entry\n- GET /projects/{id}/time-report - Get project time report\n- GET /users/{id}/time-report - Get user time report\n\n## Notifications (5 endpoints)\n- GET /notifications - List user notifications\n- PUT /notifications/{id}/read - Mark as read\n- PUT /notifications/read-all - Mark all as read\n- DELETE /notifications/{id} - Delete notification\n- GET /users/me/notification-preferences - Get notification settings\n- PUT /users/me/notification-preferences - Update notification settings\n\n## Technical Requirements\n- FastAPI with async/await\n- Pydantic v2 for validation\n- In-memory database with proper indexing\n- Rate limiting: 100 requests/minute per user\n- Comprehensive error handling\n- Request/response logging\n- Health check endpoint\n- OpenAPI documentation\n\n## Security Requirements\n- Input validation on all endpoints\n- SQL injection prevention\n- XSS protection in text fields\n- Rate limiting per IP and per user\n- Audit logging for sensitive operations\n- Secure password hashing with bcrypt"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com",
+      "description": "Production server"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "GET /health",
+        "operationId": "get__health",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation error"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

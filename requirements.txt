@@ -1,0 +1,24 @@
+# Enterprise Project Management Platform API - Dependencies
+
+# Web framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# Data validation
+pydantic>=2.6.0
+pydantic-settings>=2.0.0
+email-validator>=2.0.0
+
+# Authentication
+PyJWT>=2.8.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.0
+
+# Rate limiting
+slowapi>=0.1.9
+
+# HTTP client (for health checks, webhooks)
+httpx>=0.25.0
+
+# File uploads
+python-multipart>=0.0.6
